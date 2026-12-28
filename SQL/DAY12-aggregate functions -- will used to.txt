@@ -1,0 +1,64 @@
+aggregate functions :-- will used to convert the multiple cell information into single cell of information
+
+sum()     :-- will used to add the all values in a column (+)
+min()     :-- will used to return lowest values (>,<)
+max()     :-- will used to return highest values (>,<)
+avg()     :-- will used calculate sum of values/no.of values 
+count()   :-- will used to count no.of cells which contain data 
+
+
+>>>select agg(column_name) from table_name;
+
+=========================================================
+use hospital;
+
+show tables;
+
+select * from student;
+
+select sum(marks) from student;
+
+select * from student;
+
+select sum(age) from student;
+
+select * from student;
+
+select max(marks) from student;
+
+select min(marks) from student;
+
+select * from student;
+
+select avg(marks) from student;
+
+select sum(marks)/8 from student;
+
+create table example(
+sno int,
+marks int
+);
+
+insert into example values(1,90),(2,null),(3,95),(4,80),(5,null),(6,20);
+
+select * from example;
+
+select avg(marks) from example;
+
+select sum(marks)/4 from example;
+
+select * from example;
+
+select count(marks) from example;
+
+select * from example;
+
+insert into example values(null,60);
+
+select count(marks) from example;
+
+select count(sno),count(marks) from example;
+
+select count(*) from example;
+
+select count(-1) from example;

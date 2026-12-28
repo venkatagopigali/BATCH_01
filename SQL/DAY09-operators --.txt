@@ -1,0 +1,86 @@
+operators :-- 
+
+arithmetic 
+relational 
+logical 
+membership   :-- will used to check the values is present or not in group of values 
+
+in        :-- will return true when values is present in group of values  
+not in    :-- will return true when values is not present group of values 
+
+
+identity  :-- will used to check memory location or address of cell 
+
+is        :-- will return true when address is empty i.e. no data (null)
+is not    :-- will return true when address is not empty 
+
+
+clauses :-- will used to extract the data from table based on condition 
+==============================================================================
+where        :-- will used to filter or grouping based on condition 
+
+		>>>select * from table_name where condition;
+
+order by 
+limit 
+distinct 
+group by 
+having
+
+offset
+
+
+==========================================================================
+
+use hospital;
+
+select 10 in (10,20,30,40,50,60);
+
+select 60 not in (10,20,30,40,50,60);
+
+show tables;
+
+select * from employee;
+
+select * from employee where empid=1;
+
+select * from employee where empid is null;
+
+select * from employee where empid is not null;
+
+show tables;
+
+show tables;
+
+select * from orders_2024_jan_jun;
+
+select * from orders_2024_jan_jun where paymentmethod='UPI';
+
+select * from orders_2024_jan_jun where region='e';
+
+rename table orders_2024_jan_jun to amazon;
+
+show tables;
+
+select * from amazon;
+
+select * from amazon where region='E';
+
+select * from amazon where region='E' and category='Grocery';
+
+select * from amazon where quantity>=5 and price>1000;
+
+select * from amazon where quantity>=5 or price>1000;
+
+select * from amazon where not category='home decor';
+					
+select * from amazon where price>1000 and price<1300;
+
+
+
+
+
+
+
+
+

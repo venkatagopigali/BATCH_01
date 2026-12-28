@@ -1,0 +1,74 @@
+joins :--
+
+inner join
+left join    :-- will used to return all values from left table and common values from right table
+		>>>select * from tb_name1 left join tb_name2 on tb_name1.column_name=table_name2.column_name;
+right join   :-- will used to return all values from right table and common values from left table
+		>>>select * from tb_name1 right join tb_name2 on tb_name1.column_name=tb_name2.column_name;
+outer join   :-- will used to return all values from both tables but return only once which are duplicated
+		
+		>>>select * from tb_name1 left join tb_name2 on tb_name1.column_name=tb_name2.column_name
+		 union
+		select * from tb_name1 left join tb_name2 on tb_name1.column_name=tb_name2.column_name;
+			
+cross join
+self join 
+natural join
+
+
+=================================================================================================
+use hospital;
+
+show tables;
+
+select * from clg_admin;
+
+select * from clg_marks;
+
+select * from clg_admin inner join clg_marks on clg_admin.id=clg_marks.id;
+
+select * from clg_admin left join clg_marks on clg_admin.id=clg_marks.id;
+
+select * from clg_marks left join clg_admin on clg_marks.id=clg_admin.id;
+
+select * from clg_admin right join clg_marks on clg_admin.id=clg_marks.id;
+
+select * from clg_marks right join clg_admin on clg_marks.id=clg_admin.id;
+
+
+create table emp_details(
+empid int,
+name varchar(100),
+age int
+);
+
+create table pr_details(
+empid int,
+pr_name varchar(100),
+pr_allocate date,
+duration int
+);
+
+select * from emp_details;
+
+insert into emp_details values(1,'padma',21),(2,'jyothi',21),(3,'nikhil',25),(4,'sindhu',21),(5,'subha',19),(6,'navya',21);
+
+select * from pr_details;
+
+insert into pr_details values(1,'music recommended system','2026-12-28',6),
+(4,'disease prediction','2026-12-23',8),
+(5,'ai chatbot','2027-01-01',9);
+
+select * from emp_details left join pr_details on emp_details.empid=pr_details.empid where pr_details.empid is null;
+
+select * from pr_details right join emp_details on emp_details.empid=pr_details.empid where pr_details.empid is null;
+
+select * from clg_admin;
+
+select * from clg_marks;
+
+insert into clg_marks values(4,90,'english');
+
+select * from clg_admin left join clg_marks on clg_admin.id=clg_marks.id
+union
+select * from clg_admin right join clg_marks on clg_admin.id=clg_marks.id;

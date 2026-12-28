@@ -1,0 +1,78 @@
+constraints :-- will used to send the data into table based on condition 
+		or will used to send the data into table based on validation 
+
+unique           :-- will not allow the duplicates 
+		     >>>will allow the null values 
+not null         :-- will not allow null values 
+		     >>>will allow the duplicates 
+check            :-- will used to check condition before enter the data into table 
+default          
+auto_increment 
+
+
+>>>create table table_name(
+column_name datatype constraint,
+column_name datatype
+
+);
+
+
+>>>create table table_name(
+column_name datatype check (condition),
+column_name datatype
+);
+
+=================================================================================
+
+use hospital;
+
+create table employee(
+empid int,
+name text,
+department varchar(100),
+salary int
+);
+
+select * from employee;
+
+insert into employee values(1,'josmitha','IT',1000000);
+
+insert into employee(name,department,salary) values('Jyothi','HR',90000);
+
+create table t1(
+sno int unique,
+name varchar(100)
+);
+
+desc t1;
+
+select * from t1;
+
+insert into t1 values(2,'Krishna');
+
+insert into t1(name) values('balu');
+
+create table t2(
+sno int,
+name varchar(100) not null
+);
+
+desc t2;
+
+select * from t2;
+
+insert into t2 values(1,'Nikhil');
+
+insert into t2(sno) values(1);
+
+create table t3(
+name varchar(100),
+age int check (age>=18)
+);
+
+select * from t3;
+
+insert into t3 values('gopi',26);
+
+
+

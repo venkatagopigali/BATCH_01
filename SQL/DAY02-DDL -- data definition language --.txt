@@ -1,0 +1,72 @@
+DDL :-- data definition language :-- will used to perform operation on table architecture and database 
+
+CREATE      :-- will used to create the table architecture and database 		(triggers,procedures,views)
+
+database creation :--
+---------------------------
+>>>create database database_name;
+
+display the databases :--
+-------------------------------
+>>>show databases;
+
+selecting a database:-
+-------------------------------
+>>>use database_name;
+
+display tables:--
+-------------------------
+>>>show tables;
+
+table creation :--
+------------------------
+>>>create table table_name(
+column_name datatype,
+column_name datatype,
+column_name datatype,
+||
+||
+);
+
+
+
+
+
+ALTER 
+RENAME 
+DROP 
+TRUNCATE 
+
+=======================================================================
+create database students;
+
+show databases;
+
+use students;
+
+show tables;
+
+create table exams(
+regno int,
+name text,
+subject text,
+marks int,
+exam_date date
+);
+
+show tables;
+
+select * from exams;
+
+create table amazon(
+order_id int,
+product_name text,
+quantity int,
+price int,
+order_date date,
+address text
+);
+
+show tables;
+
+select * from amazon;

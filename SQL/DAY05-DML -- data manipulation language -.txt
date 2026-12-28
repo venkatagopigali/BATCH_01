@@ -1,0 +1,105 @@
+DML :-- data manipulation language :-- will used to perfrom operations on table data 
+
+insert    :-- will used to send data into table 
+===========================================================
+
+single record:-
+------------------------------------
+>>>insert into table_name values(v1,v2,v3-----);
+
+mutli records:-- 
+---------------------------
+>>>insert into table_name values(v1,v2,v3-----),(v1,v2,v3----),(v1,v2,v3-----);
+
+selected columns:-- 
+--------------------------------
+>>>insert into table_name(col1,col2,col3---) values(v1,v2,v3-----);
+
+
+update       :-- will used to modify the existing data 
+========================================================
+before perform update operation we will disable security options :-
+----------------------------------------------------------------
+>>>set sql_safe_updates=0;
+
+to enable :--
+-------------------------
+>>>set sql_safe_updates=1;
+
+>>>update table_name set column_name=new_data where codition;
+
+>>>update table_name set column_name=new_data,column_name2='new data' where condition;
+
+delete    :-- will used to remove the data from table 
+================================================================= 
+>>>delete from table_name where condition;
+
+
+==========================================================================================
+
+create database Hospital;
+
+show databases;
+
+use hospital;
+
+show tables;
+
+create table hospital(
+sno int,
+name varchar(100),
+age int,
+gender char(1),
+phone bigint
+);
+
+show tables;
+
+select * from hospital;
+
+insert into hospital values(1,'vishwa',22,'M',1234567890);
+
+insert into hospital values(2,'padmasri',21,'F',0987654321);
+
+insert into hospital values(3,'Nikhil',23,'M',1234567890),
+(4,'jyothi',22,'F',1234567890),
+(5,'Josmitha',18,'F',0987654321),
+(6,'subha',18,'F',0987654321);
+
+select * from hospital;
+
+insert into hospital(age,gender) values(25,'M');
+
+insert into hospital(name,phone)  values('esha',1234567890);
+
+set sql_safe_updates=0;
+
+update hospital set name='isha' where name='esha';
+
+select * from hospital;
+
+update hospital set name='Anil' where name='Nikhil';
+
+update hospital set age=20 where age=18;
+
+update hospital set name='gopi',age=27,phone=0987654321 where sno=1;
+
+delete from hospital where sno=1;
+
+delete from hospital where sno<=4;
+
+select * from hospital;
+
+delete from hospital;
+
+select * from hospital;
+
+set autocommit=0;
+
+select * from hospital;
+
+delete from hospital;
+
+truncate table hospital;
+
+rollback;

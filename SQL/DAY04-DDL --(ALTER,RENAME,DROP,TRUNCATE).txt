@@ -1,0 +1,111 @@
+DDL :-- 
+
+create 
+alter     :-- we can perform operation on table architecture 
+
+add columns:--
+-------------------------
+
+at last :-
+-------------------
+>>>alter table table_name add column column_name datatype;
+
+at middle :-- 
+--------------------
+>>>alter table table_name add column column_name datatype after exsting_column_name;
+
+at first :--
+------------------------
+>>>alter table table_name add column column_name datatype first;
+
+
+rename column :--
+-------------------------------
+>>>alter table table_name rename column old_column_name to new_column_name;
+
+drop column :--
+--------------------------------
+>>>alter table table_name drop column column_name;
+
+change the datatypes :--
+----------------------------------------
+>>>alter table table_name modify column column_name new_datatype;
+
+
+rename        :-- will used to change the table name
+-------------------------------------------------------------
+>>>rename table old_table_name to new_table_name;
+
+ 
+truncate      :-- will used to remove the table data except table architecture 
+----------------------------------------------------------------------------------
+>>>truncate table table_name;
+
+
+drop          :-- will used to remove both table architecture and table data
+---------------------------------------------------------------------------------
+>>>drop table table_name;
+
+>>>drop database database_name;
+
+
+
+
+
+================================================================================
+use students;
+
+show tables;
+
+select * from exams;
+
+alter table exams add column phone_number char(10);
+
+alter table exams add column sno int first;
+
+alter table exams add column email varchar(100);
+
+alter table exams add column percentage int after marks;
+
+alter table exams add column last_name text after name;
+
+alter table exams rename column percentage to CGPA;
+
+alter table exams rename column regno to rollnum;
+
+alter table exams drop column phone_number;
+
+alter table exams drop column exam_date;
+
+describe exams;   -- open table properties 
+
+alter table exams modify column subject varchar(100);
+
+alter table exams modify column cgpa float;
+
+show tables;
+
+select * from exams;
+
+rename table exams to student_details;
+
+select * from student_details;
+
+select * from datatype1;
+
+truncate table datatype1;
+
+drop table datatype1;
+
+show tables;
+
+drop database students;
+
+
+
+
+
+
+
+
+

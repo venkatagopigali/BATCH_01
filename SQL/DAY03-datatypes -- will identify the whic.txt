@@ -1,0 +1,82 @@
+datatypes :-- will identify the which type of data it is
+
+number :-- will used to store the numerical information
+-------------------------------------------------------------------
+
+int           :-- will used to store the numbers without decimal 
+			>>>4 bytes >>>(2**31)-1
+bigint        :-- will used to store the numbers without decimal 
+			>>>8 bytes >>>(2**63)-1
+float         :-- will used to store the number with decimal 
+			>>>4 bytes 
+			>>>we can store 5 values after decimal 
+double        :-- will used to store the number with decimal
+			>>>8 bytes 
+			>>>we can store more then 5 value after decimal (15)
+decimal(s,p)  :-- will used to store the number with decimal
+			>>>we can select no.of values after decimal 
+
+text   :-- will used to accepts text information 			(alphabets, special symbol, number)
+-----------------------------------------------------
+varchar(size):-- will used to store the string type of information
+			>>>255
+char(size)   :-- will used to store the string type of information
+			>>>255
+			>>>fixed size
+text         :-- will used to store the string type of information
+
+
+date   :-- will used to accepts the date and time of data
+------------------------------------------------------------
+date       :-- will accepts only date type of data
+		'yyyy-mm-dd'
+time       :-- will accepts only time type of data
+		'HH:MM:SS'
+datetime   :-- will accepts both date and time type of data 
+		'yyyy-mm-dd HH:MM:SS'
+
+
+=========================================================================================
+
+use students;
+
+show tables;
+
+create table datatype1(
+sno int,
+phone bigint
+);
+
+select * from datatype1;
+
+insert into datatype1 value(2147483647,2147483648);
+
+create table datatype2(
+sno float,
+marks double,
+percentage decimal(10,3)
+);
+
+select * from datatype2;
+
+insert into datatype2 values(2.1223325453262,2.1223325453262,2.1223325453262);
+
+create table datatype3(
+name varchar(255),
+bikenum char(10),
+address text
+);
+
+select * from datatype3;
+
+insert into datatype3 values('krishna','TS01HY0101','Hyderabad');
+
+create table datatype4(
+dob date,
+dot time,
+login datetime
+);
+
+select * from datatype4;
+
+insert into datatype4 values('2026-12-11','8:20:56','2026-01-01 9:8:34');

@@ -1,0 +1,95 @@
+keys :-- 
+======================================================================================
+
+primary key 
+foreign key 
+composite key :-- will used to assign more then one primary key at a time in a single table 
+
+>>>create table table_name(
+column_name1 datatype,
+column_name2 datatype,
+column_name3 datatype,
+primary key(column_name1,column_name2---)
+);
+
+
+joins :-- will used to extract the data from two or more tables at a time or more then one
+===================================================================
+inner join     :-- will used to return the common data from both tables 
+
+>>>select * from tb_name1 inner join tb_name2 on tb_name1.column_name=tb_name2.column_name;
+
+left join 
+right join 
+outer join 
+cross join 
+self join 
+natural join 
+
+========================================================================================
+
+use hospital;
+
+create table reg_form(
+reg_no int primary key,
+name varchar(100),
+email varchar(100) unique not null,
+phone bigint,
+age int
+);
+
+desc reg_form;
+
+
+create table reg_form1(
+reg_no int,
+name varchar(100),
+email varchar(100),
+phone bigint,
+age int,
+primary key(reg_no,email)
+);
+
+desc reg_form1;
+
+create table clg_admin(
+id int primary key,
+name varchar(100),
+city varchar(100),
+parent_name varchar(100),
+adhar bigint
+);
+
+create table clg_marks(
+id int,
+marks int,
+subject varchar(100),
+foreign key (id) references clg_admin(id)
+);
+
+select * from clg_admin;
+
+insert into clg_admin values(1,'padma','hyd','ramu',1234567890),
+(2,'jyothi','bangalore','suresh',0987654321),
+(3,'subha','guntur','rakesh',1234567890),
+(4,'sindhu','chennai','rajesh',0987654321),
+(5,'navya','mumbai','sureesh',0987654321);
+
+select * from clg_marks;
+
+insert into clg_marks values(1,92,'Maths'),
+(2,93,'social'),
+(4,90,'english'),
+(4,80,'telugu');
+
+select * from clg_admin;
+
+select * from clg_marks;
+
+select * from clg_admin inner join clg_marks on clg_admin.id=clg_marks.id;
+
+
+
+
+
+

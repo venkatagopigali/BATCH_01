@@ -1,0 +1,23 @@
+operators :-- will used to perform operations in between operands or values
+
+arithmetic        :-- will used to perform the mathematical operations 
+
+		>>> +,-,*,/,%
+relational/comparison :-- will used to perform comparison between two values
+=            :-- will used to compare the values same or not 
+>            :-- will compare the first num is big or not then compare to second values
+<            :-- will compare the first num is small or not then compare to second value 
+>=           :-- will compare the first num is big or equal then compare to second value
+<=           :-- will compare the first num is small or equal then compare to second value
+!= or <>     :-- will used to compare the both values are not same 
+
+
+logical  operators   :-- will used to identify the condition true or false 
+
+and     :-- here the all conditions must be true 
+or      :-- here at least one condition must be true
+not     :-- true --> false , false --> true 
+
+
+membership 
+identity  

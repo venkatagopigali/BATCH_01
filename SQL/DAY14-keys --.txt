@@ -1,0 +1,83 @@
+keys :--
+
+primary key 
+foreign key 
+composite key
+
+
+will used to check the connection between two tables :-- 
+--------------------------------------------------------
+drop     :-- if we are trying to delete the main table it will raise error
+insert   :-- if we are trying to add the data into sub table which not 		     present in main table  it will raise error
+
+
+0	7	20:42:44	drop table op_detalis	Error Code: 3730. Cannot drop table 'op_detalis' referenced by a foreign key constraint 'doctor_ibfk_1' on table 'doctor'.	0.000 sec
+
+
+0	17	20:56:02	insert into exam values(1,95,'A')	Error Code: 1452. Cannot add or update a child row: a foreign key constraint fails (`hospital`.`exam`, CONSTRAINT `exam_ibfk_1` FOREIGN KEY (`id`) REFERENCES `stu` (`id`))	0.015 sec
+
+========================================================================
+use hospital;
+
+create table op_detalis(
+op_id int primary key,
+P_name varchar(100),
+age int,
+disease varchar(100)
+);
+
+create table doctor(
+op_id int,
+doc_id int,
+doc_name varchar(100),
+foreign key (op_id) references op_detalis(op_id)
+);
+
+show tables;
+
+desc op_detalis;
+
+drop table op_detalis;
+
+drop table doctor;
+
+select * from stu;
+
+insert into stu values(2,'Hari','ECE');
+
+select * from exam;
+
+insert into exam values(2,95,'A');
+
+desc exam;
+
+create table voter(
+voter_id int unique not null,
+adhar_card bigint primary key,
+name varchar(100)
+);
+
+create table bank(
+acc_num bigint unique not null,
+adhar_card bigint primary key,
+bank_name varchar(100),
+name varchar(100),
+balence int
+);
+
+desc bank;
+
+create table adhar(
+adhar_card bigint primary key,
+name varchar(100),
+dob date,
+foreign key (adhar_card) references voter(adhar_card),
+foreign key (adhar_card) references bank(adhar_card)
+);
+
+drop table bank;
+
+drop table voter;
+
+
+

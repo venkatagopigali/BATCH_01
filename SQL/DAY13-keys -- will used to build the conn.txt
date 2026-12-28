@@ -1,0 +1,58 @@
+keys :-- will used to build the connection between two or more tables 
+
+primary key    :-- will used to identify which column is available to build the connection
+			>>>unique + not null 
+foreign key    :-- will used to build the connection between two table
+composite key 
+
+
+>>>create table table_name1(
+column_name1 datatype primary key,
+column_name2 datatype,
+column_name3 datatype 
+);
+
+>>>create table table_name2(
+column_name1 datatype,
+column_name2 datatype,
+||
+||,
+foreign key (column_name1) references table_name1(column_name1)
+);
+
+===========================================================================
+
+use hospital;
+
+create table stu(
+id int primary key,
+name varchar(100),
+branch varchar(100)
+);
+
+create table exam(
+id int,
+marks int,
+grade char(1),
+foreign key (id) references stu(id)
+);
+
+drop table emp;
+
+create table emp(
+empid int primary key,
+name varchar(100),
+dept varchar(100)
+);
+
+create table project(
+projectid int,
+pr_name varchar(100),
+empid int,
+foreign key (empid) references emp(empid)
+);
+
+
+
+
+

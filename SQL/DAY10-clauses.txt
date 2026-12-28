@@ -1,0 +1,69 @@
+clauses :
+
+where 
+order by   :-- will used to set the data into a specific order i.e. either asc or desc 
+
+		>>>select * from table_name order by column_name;
+		>>>select * from table_name order by column_name asc/desc;
+
+limit      :-- will used to select the no.of records from table top
+		
+		>>>select * from table_name limit no.of_rows;
+
+distinct  :-- will used to display the unique value in a column 
+
+	       >>>select distinct column_name from table_name;
+
+group by 
+having 
+
+
+offset    :-- will used to skip the no.of records from table top
+
+	>>>select * from table_name limit no.of_record_selected offset no.of_records_skip;
+
+	>>>select * from table_name limit no.of_rows_skip,no.of_rows_selectd;
+
+=======================================================================================
+
+use hospital;
+
+select * from amazon;
+
+show tables;
+
+select * from amazon order by price desc;
+
+select * from amazon;
+
+select * from amazon order by category desc;
+
+select * from eco;
+
+select * from eco order by customer_name desc;
+
+select * from amazon;
+
+select * from amazon order by category,orderdate;
+
+select * from amazon order by region desc,quantity desc;
+
+select * from amazon limit 2;
+
+select * from amazon;
+
+select * from amazon limit 4 offset 3;
+
+select * from amazon limit 10 offset 7;
+
+select * from amazon limit 7,10;
+
+select * from amazon limit 4,3;
+
+select * from amazon limit 3 offset 4;
+
+select * from amazon;
+
+select distinct category from amazon;
+
+select distinct region from amazon;

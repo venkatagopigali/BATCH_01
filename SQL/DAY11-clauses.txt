@@ -1,0 +1,49 @@
+clauses :
+
+
+where 
+order by 
+limit 
+distinct 
+group by     :-- will used to make the grouping data without condition 
+
+		>>>select column_name from table_name group by column_name;
+
+having       :-- will used to perform condition after grouping the data
+
+		>>>select column_name from table_name group by column_name having condition;
+
+
+offset 
+
+==========================================================================================
+
+use hospital;
+
+select * from amazon;
+
+select region,quantity,price from amazon;
+
+select category from amazon group by category;
+
+select category,quantity from amazon group by category;
+
+select * from amazon;
+
+select category,sum(price) from amazon group by category;
+
+select * from amazon;
+
+select region,sum(quantity) from amazon group by region;
+
+select productname,sum(totalamount) from amazon group by productname;
+
+select region,sum(quantity),sum(price),sum(totalamount) from amazon group by region;
+
+select productname,sum(totalamount) from amazon group by productname having sum(totalamount)>100000;
+
+select region,sum(quantity) from amazon group by region having sum(quantity)>100;
+
+select * from amazon;
+
+select category,sum(price) from amazon group by category having sum(price)>80000;

@@ -1,0 +1,101 @@
+constraints :--
+
+unique 
+not null 
+check 
+default          :-- will used to send the data automatically when data is null
+auto_increment   :-- will used to apply numbers to rows from 1 to n no.of rows 
+
+
+>>>create table table_name(
+column_name datatype default 'data',
+column_name datatype
+
+);
+
+>>>create table table_name(
+column_name datatype unique not null auto_increment,
+column_name datatype
+
+);
+
+
+>>>create table table_name(
+column_name datatype unique not null auto_increment,
+column_name datatype
+
+)auto_increment=num;
+
+====================================================================
+
+use hospital;
+
+create table t4(
+name varchar(100),
+country varchar(100) default 'india'
+);
+
+desc t4;
+
+select * from t4;
+
+insert into t4 values('nikhil','UK');
+
+insert into t4(name) values('nikhil');
+
+create table t5(
+sno int unique not null auto_increment,
+name varchar(100),
+age int
+);
+
+desc t5;
+
+select * from t5;
+
+insert into t5(name,age) values('padma',22);
+
+insert into t5(name,age) values('jyothi',23),
+('ravana',19),
+('subha',19);
+
+delete from t5 where sno=10;
+
+create table t6(
+sno int unique auto_increment,
+name varchar(100),
+age int
+)auto_increment=100;
+
+select * from t6;
+
+insert into t6(name,age) values('gopi',27);
+
+insert into t6(name,age) values('jyothi',23),
+('ravana',19),
+('subha',19);
+
+delete from t6 where sno=103;
+
+create table student(
+s_id int unique auto_increment,
+name varchar(100) not null,
+age int not null,
+gender char(1) not null,
+college_name varchar(100) default 'mallareddy',
+email varchar(100) unique not null,
+phone bigint unique not null,
+marks int check (marks>=95)
+);
+
+desc student;
+
+select * from student;
+
+insert into student(name,age,gender,email,phone,marks) 
+values('gopi',29,'M','akhil8@gmail.com',52345244242,95);
+
+
+
+
+
