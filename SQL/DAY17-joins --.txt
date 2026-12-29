@@ -1,0 +1,65 @@
+joins :--
+
+inner join
+left join 
+right join 
+outer join 
+cross join     :-- will used to assign each and every row in first table with each and every row in second table
+			>>>Cartesian product
+		>>>select * from tb_name1 cross join tb_name2;
+
+self join      :-- will used to perform operation on it self 
+
+with condition :-- by default inner join 
+
+>>>select * from tb_name1 join tb_name2 on tb_name1.column_name=tb_name2.column;
+
+without condition :-- by default cross join 
+
+>>>select * from tb_name1 join tb_name2;
+
+
+natural join    :-- will used to return the duplicated columns only once 
+		>>>by default inner join 
+
+>>>select * from tb_name1 natural join tb_name2;
+
+
+0	8	21:00:18	select * from clg_admin join clg_admin	Error Code: 1066. Not unique table/alias: 'clg_admin'	0.000 sec
+
+==========================================================================================
+
+use hospital;
+
+show tables;
+
+select * from clg_admin;
+
+select * from clg_marks;
+
+select * from clg_admin cross join clg_marks;
+
+select * from clg_admin join clg_marks on clg_admin.id=clg_marks.id;
+
+select * from clg_admin join clg_marks;
+
+select * from clg_admin join clg_admin as c;
+
+select * from clg_admin join clg_admin as c on clg_admin.id=c.id;
+
+select clg_admin.*,clg_marks.marks,clg_marks.subject from clg_admin inner join clg_marks on clg_admin.id=clg_marks.id;
+
+select * from clg_admin inner join clg_marks on clg_admin.id=clg_marks.id where subject='english';
+
+select * from clg_admin natural join clg_marks where subject='english';
+
+create table clg_librery(
+id int,
+no_of_book int
+);
+
+select * from clg_librery;
+
+insert into clg_librery values(1,4),(2,8);
+
+select * from clg_admin inner join clg_marks on clg_admin.id=clg_marks.id inner join clg_librery on clg_librery.id=clg_marks.id where no_of_book=4;
